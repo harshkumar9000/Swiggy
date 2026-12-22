@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: var(--lc-bg);
+    color: var(--lc-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  *,
+  *::before,
+  *::after {
+    font-family: 'Roboto', Arial, sans-serif;
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lc-orange);
+    outline-offset: 2px;
+  }
+}
+
+/* Liquid-glass surfaces used selectively for overlays, floating bars, hero panels & modals */
+.lc-glass {
+  background: var(--lc-glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--lc-glass-border);
+  box-shadow: 0 12px 36px rgba(45, 32, 20, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.lc-glass-strong {
+  background: var(--lc-glass-strong);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 44px rgba(45, 32, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.lc-card {
+  background-color: var(--lc-surface);
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-card);
+  box-shadow: var(--lc-shadow-card);
+}
+
+.lc-hero-glow {
+  background:
+    radial-gradient(900px 360px at 88% -10%, rgba(252, 128, 25, 0.22), transparent 65%),
+    radial-gradient(520px 300px at 8% 110%, rgba(252, 128, 25, 0.14), transparent 70%),
+    linear-gradient(135deg, #fffaf3 0%, #fff1e5 52%, #ffffff 100%);
+}
+
+/* Horizontal rail scrollbar styling */
+.lc-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.lc-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
